@@ -92,7 +92,9 @@ export default function GeologicalDataProcessor() {
   };
 
   const downloadCSV = (data, filename) => {
-    const csv = Papa.unparse(data);
+    const csv = Papa.unparse(data, {
+      header: false
+    });
     const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
     const link = document.createElement('a');
     const url = URL.createObjectURL(blob);
